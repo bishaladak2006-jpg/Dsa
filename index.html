@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Back &amp; Forward with Two Stacks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Back &amp; Forward</h1>
+    <p class="intro">A tiny browser history built from two stacks. Click the links, then use the arrows.</p>
+
+    <section class="browser" aria-label="Simulated browser">
+      <div class="toolbar">
+        <button id="back" class="nav" aria-label="Back" title="Back (Alt + Left)">&#8592;</button>
+        <button id="forward" class="nav" aria-label="Forward" title="Forward (Alt + Right)">&#8594;</button>
+        <div class="address" id="address" aria-live="polite"></div>
+      </div>
+
+      <nav class="links" id="links" aria-label="Pages"></nav>
+
+      <article class="page" id="page" aria-live="polite"></article>
+    </section>
+
+    <section class="stacks" aria-label="Stack contents">
+      <div class="stack">
+        <h2>Back stack</h2>
+        <ol id="back-stack" class="stack-list"></ol>
+      </div>
+      <div class="stack current">
+        <h2>Current</h2>
+        <div id="current" class="slot"></div>
+      </div>
+      <div class="stack">
+        <h2>Forward stack</h2>
+        <ol id="forward-stack" class="stack-list"></ol>
+      </div>
+    </section>
+
+    <p class="rules">
+      Visit: push current onto <em>back</em>, clear <em>forward</em>.
+      Back: push current onto <em>forward</em>, pop <em>back</em>.
+      Forward: push current onto <em>back</em>, pop <em>forward</em>.
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
